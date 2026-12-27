@@ -1,6 +1,7 @@
 import asyncio
 import logging
 import os
+import re
 from pathlib import Path
 
 import aiosqlite
@@ -31,7 +32,7 @@ DB_PATH = os.environ.get("BOT_DB_PATH", str(BASE_DIR / "bot_data.db"))
 BOT_MODE = os.environ.get("BOT_MODE", "polling").strip().lower()
 WEBHOOK_BASE_URL = os.environ.get("WEBHOOK_BASE_URL", os.environ.get("RENDER_EXTERNAL_URL", "")).rstrip("/")
 WEBHOOK_PATH = os.environ.get("WEBHOOK_PATH", "/webhook")
-WEBHOOK_SECRET = os.environ.get("WEBHOOK_SECRET", "")
+WEBHOOK_SECRET = re.sub(r"[^A-Za-z0-9_-]", "", os.environ.get("WEBHOOK_SECRET", ""))[:256]
 PORT = int(os.environ.get("PORT", "8080"))
 
 retriever = KnowledgeRetriever(BASE_DIR / "knowledge_base.md")
